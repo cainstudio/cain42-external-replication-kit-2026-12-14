@@ -1,0 +1,19 @@
+{
+ "schema": "cain42.publication_log.v1",
+ "generated_at": "2026-12-13T22:44:21Z",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "directory": "CAIN42_RSI_SCHEMA2_VALIDATION_2026-12-14",
+ "sealed_files": 12,
+ "merkle_root": "a8d63b8dce1ad28ca76d122f1d7e05f353340f522dd772d02da45ada0e7a7251",
+ "signature_verified_locally": true,
+ "code_hashes": {
+  "cain/meta_evo_v10/validation_probe.py": "43a050f977b49dd4ef89946c808440687a36fb414c1f444cfe4ac8e31a6829a2",
+  "cain/meta_evo_v10/schema_critic.py": "ff4b24fef5bb94c2d5cf5a00ab70c2336c2e89d7cdba09faf1169af3a7d5728d",
+  "cain/meta_evo_v10/validity_gate.py": "8c5a870930409c97b0d27a2d866ad10552b7bf9cb8d7fe5a8712cda218a6200d",
+  "cain/meta_evo_v10/separating_certificate.py": "f8e7b633725a32a28250e554bb76e549d7ef7da94fd21d513039c4c144d8fba6",
+  "cain/meta_evo_v10/query_or_invent.py": "3e42e12ce3ae9ebe4f9fcebeceaa4f1a5fe58668c940ccf9b0a61882f11a229d"
+ },
+ "external_replications": 0,
+ "external_review": "NOT OBTAINED",
+ "note": "Internal integrity only. No external replication. No AGI/RSI/Level-E upgrade. The verifier replays every row from the frozen seeds without importing CAIN."
+}

@@ -1,0 +1,15 @@
+{
+ "schema": "cain42.publication_log.v1",
+ "generated_at": "2026-12-13T23:20:04Z",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "directory": "CAIN42_RSI_GRAM2_FEATURE_COMPOSITION_2026-12-14",
+ "sealed_files": 12,
+ "merkle_root": "d200b9fb23c0aa615263333b5ccc399fff0e6f04dc826e673cf8d05ed73286e7",
+ "signature_verified_locally": true,
+ "code_hashes": {
+  "cain/meta_evo_v10/feature_compose.py": "dd6984c6c962085d5c1a48de5b0fd662261b060035d35c5c64802e0c4c76e76d"
+ },
+ "external_replications": 0,
+ "external_review": "NOT OBTAINED",
+ "note": "Internal integrity only. No external replication. No AGI/RSI/Level-E upgrade. The verifier replays every row from the frozen seeds without importing CAIN."
+}

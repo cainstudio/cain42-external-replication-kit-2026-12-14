@@ -1,0 +1,104 @@
+{
+ "schema": "cain42.rsi_bound6.preregistration.v1",
+ "organization": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study_id": "RSI-BOUND-6-LADDER-EDGE",
+ "frozen_at": "2026-12-14T00:27:44Z",
+ "question": "Does extending the magnitude ladder and adding a tail-edge test close the BOUND-5 large-magnitude tail gap at labels <=40?",
+ "mechanism": {
+  "baseline": "BOUND-5 detect-synth (ladder to 129)",
+  "full": "ladder to 2049, no bracket/edge (pilot cost baseline)",
+  "full_edge": "full ladder + witness bracket + tail-edge test",
+  "scaled_edge": "scaled ladder {1,3,9,27,81,243,729,2187} + bracket + edge"
+ },
+ "hypotheses": {
+  "H1": "FULL_EDGE and SCALED_EDGE pooled DECL solve >=0.90 and false <=0.01",
+  "H2": "FULL_EDGE and SCALED_EDGE TAIL_MAG_513/1025 solve >=0.90 and false <=0.01",
+  "H3": "FULL_EDGE and SCALED_EDGE TAIL_MAG_513/1025 labels <=40",
+  "H4": "AXIS solve >=0.90; UNION false <=0.05/solve <=0.10; HEAD false <=0.01/solve >=0.99; COIN false >=0.99",
+  "H5": "OLD pooled DECL solve <=0.87 and OLD TAIL_MAG_513/1025 solve <=0.05 (gap replication)",
+  "H6": "SCALED_EDGE pooled DECL solve >=0.90 and TAIL_MAG_513/1025 labels <=40"
+ },
+ "decision": "LADDER_EDGE_SUPPORTED iff H1,H2,H3,H4; PARTIAL iff H1,H2,H4; else NOT_SUPPORTED.",
+ "primary_endpoint": "FULL_EDGE/SCALED_EDGE pooled DECL and large-tail solve at cost <=40",
+ "sample": {
+  "dev_seeds": [
+   99871,
+   99872,
+   99873
+  ],
+  "n_test_seeds": 12,
+  "per_family_per_seed": 16,
+  "families": [
+   "TAIL_LEN_40",
+   "TAIL_LEN_64",
+   "TAIL_LEN_96",
+   "TAIL_LEN_120",
+   "TAIL_LEN_126",
+   "TAIL_MAG_9",
+   "TAIL_MAG_65",
+   "TAIL_MAG_513",
+   "TAIL_MAG_1025",
+   "BAND_LEN_40_56",
+   "BAND_LEN_80_96",
+   "BAND_LEN_110_124",
+   "COINCIDENT",
+   "HEAD_ONLY",
+   "LEN20_38",
+   "MAG20_38",
+   "LEN60_72",
+   "MAG60_72",
+   "UNION20_38",
+   "COINCIDENT",
+   "HEAD_ONLY"
+  ],
+  "test_seeds": [
+   99158,
+   101839,
+   105654,
+   91357,
+   103814,
+   72928,
+   88753,
+   126560,
+   109760,
+   115468,
+   128390,
+   107960
+  ],
+  "test_seeds_derived_from": {
+   "source": "drand_public_latest",
+   "round": 6725901,
+   "randomness": "1d24483bc12f60dfdbdc9043ca47bbc4b5a3d737fea56b39c130b4d8fa53aadd"
+  },
+  "excluded_existing_seeds": 5041
+ },
+ "test_seeds": [
+  99158,
+  101839,
+  105654,
+  91357,
+  103814,
+  72928,
+  88753,
+  126560,
+  109760,
+  115468,
+  128390,
+  107960
+ ],
+ "preflight": {
+  "test_dev_seed_disjoint": true,
+  "code_hashes_present": true,
+  "source": "two-layer semantic preflight; full package log check after seal"
+ },
+ "code_sha256": {
+  "cain/meta_evo_v10/multi_axis_v2.py": "2e8d55aece6f859856a43b23647fac639adb42dc9a0374384eaebd664e267bb9",
+  "cain/meta_evo_v10/tiered_cover_v2.py": "30b068c533863dccee69a3cc66bcb7c619df267d70ef6af75e2d76b7ef2066bf",
+  "cain/meta_evo_v10/multi_axis.py": "cf91cdab2d1a66d352158e162ad70c1c3e6bce3057b328b068b5285a24ac8a96",
+  "cain/meta_evo_v10/tiered_cover.py": "c99cd5e254604875cbfbe071354a768831c068cba802f93b06b35d6b935df641",
+  "cain/meta_evo_v10/label_bound.py": "4fb4195c623089f460e93d8016252b40dbed4ade9d5e903439fe382df857ab1a"
+ },
+ "external_replications": 0,
+ "model_calls": 0
+}

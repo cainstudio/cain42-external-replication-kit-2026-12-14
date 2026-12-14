@@ -1,0 +1,8 @@
+{
+ "schema": "cain42.external_replications.v1",
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+ "completed": 0,
+ "attempted": 0,
+ "note": "No unaffiliated operator has submitted a completed transcript. Internal replay and CI are not external replication.",
+ "replications": []
+}

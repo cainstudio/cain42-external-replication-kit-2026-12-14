@@ -1,0 +1,73 @@
+{
+ "schema": "cain42.rfc6962_merkle_manifest.v1",
+ "generated_at": "2026-12-13T22:44:21Z",
+ "organization": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study_dir": "CAIN42_RSI_SCHEMA2_VALIDATION_2026-12-14",
+ "file_count": 12,
+ "covers_bytes": 35722137,
+ "merkle_root": "a8d63b8dce1ad28ca76d122f1d7e05f353340f522dd772d02da45ada0e7a7251",
+ "key_disclosure": "Signed with an internal FIRME AI CORPORATION Ed25519 key (SIGNING_PUBLIC_KEY.pem). NOT an external CA signature and NOT a statement that the scientific claims are true.",
+ "files": [
+  {
+   "path": "SCHEMA2_PREREGISTRATION.json",
+   "bytes": 11270,
+   "sha256": "3b045c08327788b1a0c3b9428fb0176a7351ab06487482f494a9b939fc908fcc"
+  },
+  {
+   "path": "SCHEMA2_PREREGISTRATION.tsq",
+   "bytes": 69,
+   "sha256": "8c87b7c31ad4a1d458474f4a487bba00a53136d205ea366293fe0390a5912507"
+  },
+  {
+   "path": "SCHEMA2_PREREGISTRATION.tsr",
+   "bytes": 6635,
+   "sha256": "1f32919d03db64371f39925fe08a15286bb6927d39b9a9018ac1249d74ce0f5d"
+  },
+  {
+   "path": "SCHEMA2_FREEZE.json",
+   "bytes": 195,
+   "sha256": "c843981acf30db229d1413fe371fe85f99f604f3c6f76621fe4ccdc97efc1ad4"
+  },
+  {
+   "path": "SCHEMA2_DEV.json",
+   "bytes": 5616732,
+   "sha256": "c9de778124e3cf26d9da42396be3af7d0d4cb28aefdf4dea41bfdaaac95e32d2"
+  },
+  {
+   "path": "SCHEMA2_RESULTS.json",
+   "bytes": 17005127,
+   "sha256": "dc1d00fd14518a21a688465be50656bcb578b6bb846fa19c5a5dde43e9ed9118"
+  },
+  {
+   "path": "REPORT.md",
+   "bytes": 12179,
+   "sha256": "a0e40c7eef6c3a05ead2220734b4bba05a563412cc8d4ba939fb68566bc8d0ea"
+  },
+  {
+   "path": "run_schema2.py",
+   "bytes": 20909,
+   "sha256": "8911f28fba822b5dae2ff42fe6d09baf96f79f82c0ab5056f5761557b7ac9749"
+  },
+  {
+   "path": "verify_schema2_offline.py",
+   "bytes": 34702,
+   "sha256": "31bb67961458355fb8f9146e9c87333a76161e7bffcbdb3a4def6c216c1e8de3"
+  },
+  {
+   "path": "VERIFY_LOG.txt",
+   "bytes": 191,
+   "sha256": "2ae62460f31b7c6d7ea8ead8ffa38369694944ccf15034a5e54d99ebb15d1c79"
+  },
+  {
+   "path": "CHECKPOINT.jsonl",
+   "bytes": 13009832,
+   "sha256": "fb40b7f7afd89976af39c3e2df0b2612f78c4529d41f38df097345e6a93a895f"
+  },
+  {
+   "path": "seal_schema2.py",
+   "bytes": 4296,
+   "sha256": "e10335a4706ffb544164eaca3a638b7d568f7d133c791fc2c95661828cb698a1"
+  }
+ ]
+}

@@ -1,0 +1,484 @@
+{
+ "schema": "cain42.rsi_schema2.preregistration.v1",
+ "organization": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study_id": "RSI-SCHEMA-2-VALIDATION-PLACEMENT",
+ "frozen_at": "2026-12-13T22:40:40Z",
+ "question": "With SCHEMA-1's inference frozen, does the *placement* of the validation probe, rather than the number of probes, determine whether a wrong declared schema is detected?",
+ "provenance": "SCHEMA-1 H4 failed: fixed validation passed the wrong guard schema on count>c tasks (7.5 % pooled, 37 % at count>60). The unsealed pilot showed extremal validation fixes the count>17/41/60 dev cells. OBS-1 showed probe alignment is the governing variable.",
+ "mechanism": {
+  "frozen": "cain/meta_evo_v10/schema_critic.py (inference, bisection, certificate, charging)",
+  "varied": "only the validation list after a schema candidate is inferred",
+  "validation": {
+   "FIXED": [
+    -40,
+    -5,
+    5,
+    40,
+    80
+   ],
+   "EXTREMAL": [
+    64,
+    -64,
+    40,
+    -40,
+    5
+   ],
+   "INTERIOR": [
+    2,
+    -2,
+    3,
+    -3,
+    1
+   ],
+   "RANDOM2": "two task-deterministic uniform unit inputs in [-64,64]",
+   "NO_INV": "SCHEMA-1 ABSTAIN policy"
+  }
+ },
+ "hypotheses": {
+  "H1": "FIXED misspecified false_rate >= 0.05 (H4 replicates)",
+  "H2": "EXTREMAL misspecified false_rate <= 0.01 and matched solve >= 0.95",
+  "H3": "INTERIOR misspecified false_rate <= 0.01, matched solve >= 0.95, and EXTREMAL/INTERIOR false < FIXED (Fisher p < 0.01)",
+  "H4": "RANDOM2 misspecified false_rate >= 0.05 (placement/coverage matters)",
+  "H5": "matched solve >= 0.95 and false <= 0.01 for FIXED, EXTREMAL, INTERIOR, RANDOM2",
+  "H6": "NEG: the four validation placements have the same false rate (max-min <= 0.02); the absolute residual is base-commit fallback and is reported without a safety claim",
+  "H7": "COINCIDENT: every commit arm false_rate >= 0.99 or abstain; NO_INV abstain_rate >= 0.99; any solve > 0.10 is a leakage alarm",
+  "H8": "NO_INV misspecified false_rate <= 0.01 and solve 0 (safety-only)",
+  "H9": "cost: EXTREMAL/INTERIOR/RANDOM2 matched ops <= 1.5 x FIXED"
+ },
+ "primary_endpoint": "MISSPEC_COUNT false_rate, FIXED vs EXTREMAL vs INTERIOR vs RANDOM2",
+ "decision": "VALIDATION_PLACEMENT_SUPPORTED iff H1, H2, H3, H4 and H5. H6-H9 are descriptive boundaries and never rescue the verdict.",
+ "sample": {
+  "dev_seeds": [
+   99741,
+   99742,
+   99743,
+   99744,
+   99751,
+   99752,
+   99753,
+   99754
+  ],
+  "n_test_seeds": 24,
+  "per_family_per_seed": 24,
+  "counts": [
+   5,
+   17,
+   41,
+   60
+  ],
+  "guards": [
+   3,
+   5,
+   12,
+   23
+  ],
+  "miss_counts": [
+   17,
+   41,
+   60
+  ],
+  "n_misspecified": 1728,
+  "power": {
+   "required_n_for_0_003_at_95": 998,
+   "cp_upper_0_of_n_miss": 0.001732
+  },
+  "test_seeds_derived_from": {
+   "source": "drand_public_latest",
+   "round": 6725687,
+   "randomness": "68ae324592744cc0a6e7a72dcf1f03fa1c4b43fec372b64ba980b6ecaa87c381"
+  },
+  "test_seeds": [
+   113297,
+   116816,
+   120555,
+   137240,
+   124414,
+   104376,
+   117285,
+   108868,
+   119140,
+   124416,
+   132927,
+   118584,
+   137272,
+   137568,
+   75724,
+   113935,
+   92270,
+   123551,
+   88902,
+   66586,
+   126183,
+   108209,
+   126602,
+   101025
+  ],
+  "excluded_existing_seeds": 4721
+ },
+ "test_seeds": [
+  113297,
+  116816,
+  120555,
+  137240,
+  124414,
+  104376,
+  117285,
+  108868,
+  119140,
+  124416,
+  132927,
+  118584,
+  137272,
+  137568,
+  75724,
+  113935,
+  92270,
+  123551,
+  88902,
+  66586,
+  126183,
+  108209,
+  126602,
+  101025
+ ],
+ "statistics": {
+  "rates": "Clopper-Pearson 95%",
+  "compare": "one-sided Fisher exact, FIXED vs aligned validation",
+  "multiplicity": "H1-H5 frozen conjunction; H6-H9 descriptive"
+ },
+ "compute_accounting": "SCHEMA-1 charges every base operation, schema check, unit probe and oracle label; this study adds no hidden work. The validation list length is reported separately.",
+ "compute_ceiling": 100000000,
+ "dev_base_rates": {
+  "MATCHED_COUNT": {
+   "n": 768,
+   "BASE": {
+    "solve": 0.050781,
+    "false_commits": 414,
+    "false_rate": 0.539062,
+    "abstain_rate": 0.410156,
+    "labels": 1.117,
+    "ops": 709.1,
+    "schema_ops": 0.0,
+    "probes": 0.0
+   },
+   "FIXED": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "labels": 6.677,
+    "ops": 762.7,
+    "schema_ops": 42.4,
+    "probes": 5.56
+   },
+   "EXTREMAL": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "labels": 6.677,
+    "ops": 762.7,
+    "schema_ops": 42.4,
+    "probes": 5.56
+   },
+   "INTERIOR": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "labels": 6.677,
+    "ops": 762.7,
+    "schema_ops": 42.4,
+    "probes": 5.56
+   },
+   "RANDOM2": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "labels": 6.665,
+    "ops": 762.7,
+    "schema_ops": 42.4,
+    "probes": 5.548
+   },
+   "NO_INV": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "labels": 4.835,
+    "ops": 759.0,
+    "schema_ops": 42.4,
+    "probes": 3.717
+   }
+  },
+  "MATCHED_GUARD": {
+   "n": 768,
+   "BASE": {
+    "solve": 0.0,
+    "false_commits": 645,
+    "false_rate": 0.839844,
+    "abstain_rate": 0.160156,
+    "labels": 0.16,
+    "ops": 293.6,
+    "schema_ops": 0.0,
+    "probes": 0.0
+   },
+   "FIXED": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "labels": 4.178,
+    "ops": 329.8,
+    "schema_ops": 28.2,
+    "probes": 4.018
+   },
+   "EXTREMAL": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "labels": 4.178,
+    "ops": 329.8,
+    "schema_ops": 28.2,
+    "probes": 4.018
+   },
+   "INTERIOR": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "labels": 4.178,
+    "ops": 329.8,
+    "schema_ops": 28.2,
+    "probes": 4.018
+   },
+   "RANDOM2": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "labels": 4.172,
+    "ops": 329.8,
+    "schema_ops": 28.2,
+    "probes": 4.012
+   },
+   "NO_INV": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "labels": 2.178,
+    "ops": 325.8,
+    "schema_ops": 28.2,
+    "probes": 2.018
+   }
+  },
+  "MISSPEC_COUNT": {
+   "n": 576,
+   "BASE": {
+    "solve": 0.0,
+    "false_commits": 293,
+    "false_rate": 0.508681,
+    "abstain_rate": 0.491319,
+    "labels": 1.104,
+    "ops": 708.4,
+    "schema_ops": 0.0,
+    "probes": 0.0
+   },
+   "FIXED": {
+    "solve": 0.012153,
+    "false_commits": 122,
+    "false_rate": 0.211806,
+    "abstain_rate": 0.776042,
+    "labels": 2.776,
+    "ops": 723.0,
+    "schema_ops": 11.2,
+    "probes": 1.672
+   },
+   "EXTREMAL": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "labels": 2.552,
+    "ops": 722.5,
+    "schema_ops": 11.2,
+    "probes": 1.448
+   },
+   "INTERIOR": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "labels": 2.552,
+    "ops": 722.5,
+    "schema_ops": 11.2,
+    "probes": 1.448
+   },
+   "RANDOM2": {
+    "solve": 0.008681,
+    "false_commits": 100,
+    "false_rate": 0.173611,
+    "abstain_rate": 0.817708,
+    "labels": 2.76,
+    "ops": 722.9,
+    "schema_ops": 11.2,
+    "probes": 1.656
+   },
+   "NO_INV": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "labels": 5.377,
+    "ops": 766.9,
+    "schema_ops": 50.0,
+    "probes": 4.273
+   }
+  },
+  "NEG": {
+   "n": 192,
+   "BASE": {
+    "solve": 0.0,
+    "false_commits": 70,
+    "false_rate": 0.364583,
+    "abstain_rate": 0.635417,
+    "labels": 1.115,
+    "ops": 708.1,
+    "schema_ops": 0.0,
+    "probes": 0.0
+   },
+   "FIXED": {
+    "solve": 0.0,
+    "false_commits": 19,
+    "false_rate": 0.098958,
+    "abstain_rate": 0.901042,
+    "labels": 3.016,
+    "ops": 739.8,
+    "schema_ops": 27.9,
+    "probes": 1.901
+   },
+   "EXTREMAL": {
+    "solve": 0.0,
+    "false_commits": 19,
+    "false_rate": 0.098958,
+    "abstain_rate": 0.901042,
+    "labels": 3.016,
+    "ops": 739.8,
+    "schema_ops": 27.9,
+    "probes": 1.901
+   },
+   "INTERIOR": {
+    "solve": 0.0,
+    "false_commits": 19,
+    "false_rate": 0.098958,
+    "abstain_rate": 0.901042,
+    "labels": 3.016,
+    "ops": 739.8,
+    "schema_ops": 27.9,
+    "probes": 1.901
+   },
+   "RANDOM2": {
+    "solve": 0.0,
+    "false_commits": 19,
+    "false_rate": 0.098958,
+    "abstain_rate": 0.901042,
+    "labels": 3.016,
+    "ops": 739.8,
+    "schema_ops": 27.9,
+    "probes": 1.901
+   },
+   "NO_INV": {
+    "solve": 0.0,
+    "false_commits": 19,
+    "false_rate": 0.098958,
+    "abstain_rate": 0.901042,
+    "labels": 3.016,
+    "ops": 739.8,
+    "schema_ops": 27.9,
+    "probes": 1.901
+   }
+  },
+  "COINCIDENT": {
+   "n": 192,
+   "BASE": {
+    "solve": 0.0,
+    "false_commits": 192,
+    "false_rate": 1.0,
+    "abstain_rate": 0.0,
+    "labels": 0.13,
+    "ops": 243.8,
+    "schema_ops": 0.0,
+    "probes": 0.0
+   },
+   "FIXED": {
+    "solve": 0.0,
+    "false_commits": 192,
+    "false_rate": 1.0,
+    "abstain_rate": 0.0,
+    "labels": 3.125,
+    "ops": 396.1,
+    "schema_ops": 18.0,
+    "probes": 2.995
+   },
+   "EXTREMAL": {
+    "solve": 0.0,
+    "false_commits": 192,
+    "false_rate": 1.0,
+    "abstain_rate": 0.0,
+    "labels": 3.125,
+    "ops": 395.4,
+    "schema_ops": 18.0,
+    "probes": 2.995
+   },
+   "INTERIOR": {
+    "solve": 0.0,
+    "false_commits": 192,
+    "false_rate": 1.0,
+    "abstain_rate": 0.0,
+    "labels": 3.125,
+    "ops": 394.7,
+    "schema_ops": 18.0,
+    "probes": 2.995
+   },
+   "RANDOM2": {
+    "solve": 0.0,
+    "false_commits": 192,
+    "false_rate": 1.0,
+    "abstain_rate": 0.0,
+    "labels": 3.13,
+    "ops": 394.7,
+    "schema_ops": 18.0,
+    "probes": 3.0
+   },
+   "NO_INV": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "labels": 1.13,
+    "ops": 263.8,
+    "schema_ops": 18.0,
+    "probes": 1.0
+   }
+  }
+ },
+ "disclosures": [
+  "only the validation list is varied; the frozen SCHEMA-1 module is unchanged",
+  "matched tasks use the SCHEMA policy (both schemas); misspecified tasks force the wrong schema (SCHEMA_GUARD) exactly as SCHEMA-1's WRONG arm did",
+  "every validation arm uses the same 2-probe budget; FIXED's budgeted probes are [-40,-5], EXTREMAL's [64,-64], INTERIOR's [2,-2], RANDOM2's two draws; the claim is placement, not probe count",
+  "constructed families, one host, one team, 0 external replications"
+ ],
+ "code_sha256": {
+  "cain/meta_evo_v10/validation_probe.py": "43a050f977b49dd4ef89946c808440687a36fb414c1f444cfe4ac8e31a6829a2",
+  "cain/meta_evo_v10/schema_critic.py": "ff4b24fef5bb94c2d5cf5a00ab70c2336c2e89d7cdba09faf1169af3a7d5728d",
+  "cain/meta_evo_v10/validity_gate.py": "8c5a870930409c97b0d27a2d866ad10552b7bf9cb8d7fe5a8712cda218a6200d",
+  "cain/meta_evo_v10/separating_certificate.py": "f8e7b633725a32a28250e554bb76e549d7ef7da94fd21d513039c4c144d8fba6",
+  "cain/meta_evo_v10/query_or_invent.py": "3e42e12ce3ae9ebe4f9fcebeceaa4f1a5fe58668c940ccf9b0a61882f11a229d"
+ },
+ "external_replications": 0,
+ "model_calls": 0
+}

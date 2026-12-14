@@ -1,0 +1,21 @@
+{
+ "schema": "cain42.publication_log.v1",
+ "generated_at": "2026-12-14T00:36:18Z",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "directory": "CAIN42_RSI_BOUND6_LADDER_EDGE_2026-12-14",
+ "sealed_files": 10,
+ "merkle_root": "640ee52e7d5ce4cb82f82621da178faf7408ed353902417bed7f4f3b661a59e2",
+ "signature_verified_locally": true,
+ "code_hashes": {
+  "cain/meta_evo_v10/multi_axis_v2.py": "2e8d55aece6f859856a43b23647fac639adb42dc9a0374384eaebd664e267bb9",
+  "cain/meta_evo_v10/tiered_cover_v2.py": "30b068c533863dccee69a3cc66bcb7c619df267d70ef6af75e2d76b7ef2066bf",
+  "cain/meta_evo_v10/multi_axis.py": "cf91cdab2d1a66d352158e162ad70c1c3e6bce3057b328b068b5285a24ac8a96",
+  "cain/meta_evo_v10/tiered_cover.py": "c99cd5e254604875cbfbe071354a768831c068cba802f93b06b35d6b935df641",
+  "cain/meta_evo_v10/label_bound.py": "4fb4195c623089f460e93d8016252b40dbed4ade9d5e903439fe382df857ab1a",
+  "CAIN42_RSI_BOUND6_LADDER_EDGE_2026-12-14/run_bound6.py": "236e1b22b2b6cf75dd3edc5782d7c0e8b72ce8a3d298ed41d4a7ec0239ef3108",
+  "CAIN42_RSI_BOUND6_LADDER_EDGE_2026-12-14/verify_bound6_offline.py": "25ed847189d63fc3c7bc72a6332717787c9d9d8ec72b9cf61dfce750cbd1c507"
+ },
+ "external_replications": 0,
+ "external_review": "NOT OBTAINED",
+ "note": "Internal integrity only."
+}

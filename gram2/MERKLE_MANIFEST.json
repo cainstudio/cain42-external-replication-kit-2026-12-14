@@ -1,0 +1,73 @@
+{
+ "schema": "cain42.rfc6962_merkle_manifest.v1",
+ "generated_at": "2026-12-13T23:20:04Z",
+ "organization": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study_dir": "CAIN42_RSI_GRAM2_FEATURE_COMPOSITION_2026-12-14",
+ "file_count": 12,
+ "covers_bytes": 20143154,
+ "merkle_root": "d200b9fb23c0aa615263333b5ccc399fff0e6f04dc826e673cf8d05ed73286e7",
+ "key_disclosure": "Signed with an internal FIRME AI CORPORATION Ed25519 key (SIGNING_PUBLIC_KEY.pem). NOT an external CA signature and NOT a statement that the scientific claims are true.",
+ "files": [
+  {
+   "path": "GRAM2_PREREGISTRATION.json",
+   "bytes": 21199,
+   "sha256": "2ed6b63e8800e0d4a421ad47e98b0431a9d36c9a3815dc969bd704f77b5a12f5"
+  },
+  {
+   "path": "GRAM2_PREREGISTRATION.tsq",
+   "bytes": 69,
+   "sha256": "38a6926c7d0c0963855156a974bbde66cd6abe53f1f575f7064c873d7df199d9"
+  },
+  {
+   "path": "GRAM2_PREREGISTRATION.tsr",
+   "bytes": 6635,
+   "sha256": "9a6064035b89a61d2c740a0fb1ea30f10c63977e8d6d0fe940c496e658a04628"
+  },
+  {
+   "path": "GRAM2_FREEZE.json",
+   "bytes": 195,
+   "sha256": "3bff0668e93f0e37fd6b86d285b7e8eb61cf513f56f53ffdfc5d545082820faf"
+  },
+  {
+   "path": "GRAM2_DEV.json",
+   "bytes": 2900096,
+   "sha256": "edeaa138339c76d76eacdf2df30152029c72b677fc0310b33c4fe69bd91c9b31"
+  },
+  {
+   "path": "GRAM2_RESULTS.json",
+   "bytes": 9789406,
+   "sha256": "7edee1c544089f3a26c1f133ee9a83cd51ebbd265239b3c836399fa64306156d"
+  },
+  {
+   "path": "REPORT.md",
+   "bytes": 10978,
+   "sha256": "017dff9352f46b8ccc7df7206ee5e1e05f96cc94e12c4631872e2bffe003c69c"
+  },
+  {
+   "path": "run_gram2.py",
+   "bytes": 16648,
+   "sha256": "a68f3fa1a9892712844de34629018ee57a4a06a72a020cdc1f733a654715b045"
+  },
+  {
+   "path": "verify_gram2_offline.py",
+   "bytes": 16252,
+   "sha256": "9291f29e4a41303626f534ce7f602075806034e097c416b0b62474e3720305c7"
+  },
+  {
+   "path": "VERIFY_LOG.txt",
+   "bytes": 188,
+   "sha256": "4ef91e2aa127cab8a4d7e4a1a1c05782cf60e1d7a5c1689800de3a0b371a7835"
+  },
+  {
+   "path": "CHECKPOINT.jsonl",
+   "bytes": 7377362,
+   "sha256": "62cbad2955321fbf5f5c603f5e9e40f72619cff0dc1c61f3c08facadfdecc260"
+  },
+  {
+   "path": "seal_gram2.py",
+   "bytes": 4126,
+   "sha256": "746313c9cd9a28fb107a6fa6dbb81e310973710ebf48562583a221ae4419b214"
+  }
+ ]
+}

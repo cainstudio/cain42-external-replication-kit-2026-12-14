@@ -1,0 +1,5 @@
+{
+ "prereg_sha256": "33743fd5b1ed717b7fee2f46a311ac10cd2a775fa6ae7ae3c562cbf932f01fe0",
+ "rfc3161_verified": true,
+ "tsa": "https://timestamp.sectigo.com"
+}

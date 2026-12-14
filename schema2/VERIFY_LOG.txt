@@ -1,0 +1,2 @@
+replayed 7488 rows; flags {'H1': True, 'H2': True, 'H3': True, 'H4': True, 'H5': True, 'H6': True, 'H7': True, 'H8': True, 'H9': True} verdict VALIDATION_PLACEMENT_SUPPORTED
+SCHEMA2 VERIFIED

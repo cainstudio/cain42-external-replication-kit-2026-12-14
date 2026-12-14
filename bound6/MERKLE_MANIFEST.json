@@ -1,0 +1,62 @@
+{
+ "schema": "cain42.rfc6962_merkle_manifest.v1",
+ "generated_at": "2026-12-14T00:36:18Z",
+ "organization": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study_dir": "CAIN42_RSI_BOUND6_LADDER_EDGE_2026-12-14",
+ "file_count": 10,
+ "merkle_root": "640ee52e7d5ce4cb82f82621da178faf7408ed353902417bed7f4f3b661a59e2",
+ "key_disclosure": "Internal Ed25519 key; not an external CA and not a truth claim.",
+ "files": [
+  {
+   "path": "BOUND6_PREREGISTRATION.json",
+   "bytes": 3202,
+   "sha256": "33743fd5b1ed717b7fee2f46a311ac10cd2a775fa6ae7ae3c562cbf932f01fe0"
+  },
+  {
+   "path": "BOUND6_PREREGISTRATION.tsq",
+   "bytes": 69,
+   "sha256": "95fa0dce342027a3e8052262c849416e2fe984c539f5a07792f67bf250d43e24"
+  },
+  {
+   "path": "BOUND6_PREREGISTRATION.tsr",
+   "bytes": 6635,
+   "sha256": "545ec63ff42354a8676fd8fe05246e59ef2733b8617ff2c2c3e760a198538972"
+  },
+  {
+   "path": "BOUND6_FREEZE.json",
+   "bytes": 157,
+   "sha256": "cdd542ddd908b5d130cd7ac0593fa6b327a32d847d7bbabe7993c6d46d8559b5"
+  },
+  {
+   "path": "BOUND6_RESULTS.json",
+   "bytes": 6121477,
+   "sha256": "b074523ca7e1a8ee28f23a3108f6d07e00d344b27b608efce0cb4a1482855949"
+  },
+  {
+   "path": "BOUND6_STATS.json",
+   "bytes": 3265,
+   "sha256": "f45b220e77e2aea2d3da997afb0d39ecf7e1da468f25c7315b674ed5b0bc119f"
+  },
+  {
+   "path": "REPORT.md",
+   "bytes": 6284,
+   "sha256": "71f43ded11a2f02ccc58cd0fb824f476ea72d655068d2836fe5be50fb41b7958"
+  },
+  {
+   "path": "run_bound6.py",
+   "bytes": 13106,
+   "sha256": "236e1b22b2b6cf75dd3edc5782d7c0e8b72ce8a3d298ed41d4a7ec0239ef3108"
+  },
+  {
+   "path": "verify_bound6_offline.py",
+   "bytes": 8326,
+   "sha256": "25ed847189d63fc3c7bc72a6332717787c9d9d8ec72b9cf61dfce750cbd1c507"
+  },
+  {
+   "path": "VERIFY_LOG.txt",
+   "bytes": 100,
+   "sha256": "2a08ac145fadbb294c0fde2886707d931698d28657bfb10d8f3f82fc1ebe86c3"
+  }
+ ]
+}

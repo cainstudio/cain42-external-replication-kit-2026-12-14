@@ -1,0 +1,6 @@
+{
+ "prereg_sha256": "2ed6b63e8800e0d4a421ad47e98b0431a9d36c9a3815dc969bd704f77b5a12f5",
+ "rfc3161_verified": true,
+ "tsa": "https://timestamp.sectigo.com",
+ "frozen_at": "2026-12-13T23:02:57Z"
+}

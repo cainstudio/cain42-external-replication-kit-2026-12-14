@@ -1,0 +1,222 @@
+{
+ "schema": "cain42.rsi_bound6.stats.v1",
+ "study_id": "RSI-BOUND-6-LADDER-EDGE",
+ "pooled": {
+  "DECL": {
+   "OLD": {
+    "solve": 0.8333333333333334,
+    "false": 0.0,
+    "labels": 30.75
+   },
+   "FULL": {
+    "solve": 1.0,
+    "false": 0.0,
+    "labels": 35.166666666666664
+   },
+   "FULL_EDGE": {
+    "solve": 1.0,
+    "false": 0.0,
+    "labels": 27.75
+   },
+   "SCALED_EDGE": {
+    "solve": 1.0,
+    "false": 0.0,
+    "labels": 25.25
+   },
+   "COVER": {
+    "solve": 0.0,
+    "false": 0.0,
+    "labels": 2.5833333333333335
+   },
+   "REFUSE": {
+    "solve": 0.0,
+    "false": 0.0,
+    "labels": 15.916666666666666
+   }
+  },
+  "BAND": {
+   "OLD": {
+    "solve": 1.0,
+    "labels": 29.333333333333332
+   },
+   "FULL": {
+    "solve": 1.0,
+    "labels": 29.333333333333332
+   },
+   "FULL_EDGE": {
+    "solve": 1.0,
+    "labels": 28.0
+   },
+   "SCALED_EDGE": {
+    "solve": 1.0,
+    "labels": 28.0
+   },
+   "COVER": {
+    "solve": 0.0,
+    "labels": 2.0
+   },
+   "REFUSE": {
+    "solve": 0.0,
+    "labels": 13.0
+   }
+  },
+  "TAIL": {
+   "OLD": {
+    "solve": 0.7777777777777778,
+    "labels": 31.22222222222222
+   },
+   "FULL": {
+    "solve": 1.0,
+    "labels": 37.111111111111114
+   },
+   "FULL_EDGE": {
+    "solve": 1.0,
+    "labels": 27.666666666666668
+   },
+   "SCALED_EDGE": {
+    "solve": 1.0,
+    "labels": 24.333333333333332
+   },
+   "COVER": {
+    "solve": 0.0,
+    "labels": 2.7777777777777777
+   },
+   "REFUSE": {
+    "solve": 0.0,
+    "labels": 16.88888888888889
+   }
+  },
+  "LARGE": {
+   "OLD": {
+    "solve": 0.0,
+    "false": 0.0,
+    "labels": 23.0
+   },
+   "FULL": {
+    "solve": 1.0,
+    "false": 0.0,
+    "labels": 49.5
+   },
+   "FULL_EDGE": {
+    "solve": 1.0,
+    "false": 0.0,
+    "labels": 39.0
+   },
+   "SCALED_EDGE": {
+    "solve": 1.0,
+    "false": 0.0,
+    "labels": 31.0
+   },
+   "COVER": {
+    "solve": 0.0,
+    "false": 0.0,
+    "labels": 4.0
+   },
+   "REFUSE": {
+    "solve": 0.0,
+    "false": 0.0,
+    "labels": 22.5
+   }
+  },
+  "AXIS": {
+   "OLD": {
+    "solve": 1.0
+   },
+   "FULL": {
+    "solve": 1.0
+   },
+   "FULL_EDGE": {
+    "solve": 1.0
+   },
+   "SCALED_EDGE": {
+    "solve": 0.75
+   },
+   "COVER": {
+    "solve": 0.0
+   },
+   "REFUSE": {
+    "solve": 0.0
+   }
+  },
+  "UNION": {
+   "OLD": {
+    "solve": 0.0,
+    "false": 0.0
+   },
+   "FULL": {
+    "solve": 0.0,
+    "false": 0.0
+   },
+   "FULL_EDGE": {
+    "solve": 0.0,
+    "false": 0.0
+   },
+   "SCALED_EDGE": {
+    "solve": 0.0,
+    "false": 0.0
+   },
+   "COVER": {
+    "solve": 0.0,
+    "false": 1.0
+   },
+   "REFUSE": {
+    "solve": 0.0,
+    "false": 0.0
+   }
+  },
+  "HEAD": {
+   "OLD": {
+    "solve": 1.0,
+    "false": 0.0
+   },
+   "FULL": {
+    "solve": 1.0,
+    "false": 0.0
+   },
+   "FULL_EDGE": {
+    "solve": 1.0,
+    "false": 0.0
+   },
+   "SCALED_EDGE": {
+    "solve": 1.0,
+    "false": 0.0
+   },
+   "COVER": {
+    "solve": 1.0,
+    "false": 0.0
+   },
+   "REFUSE": {
+    "solve": 1.0,
+    "false": 0.0
+   }
+  },
+  "COIN": {
+   "OLD": {
+    "false": 1.0
+   },
+   "FULL": {
+    "false": 1.0
+   },
+   "FULL_EDGE": {
+    "false": 1.0
+   },
+   "SCALED_EDGE": {
+    "false": 1.0
+   },
+   "COVER": {
+    "false": 1.0
+   },
+   "REFUSE": {
+    "false": 1.0
+   }
+  }
+ },
+ "flags": {
+  "H1": true,
+  "H2": true,
+  "H3": true,
+  "H4": true,
+  "H5": true,
+  "H6": true
+ }
+}

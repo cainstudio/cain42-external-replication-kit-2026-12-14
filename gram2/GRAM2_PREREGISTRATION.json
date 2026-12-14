@@ -1,0 +1,981 @@
+{
+ "schema": "cain42.rsi_gram2.preregistration.v1",
+ "organization": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study_id": "RSI-GRAM-2-FEATURE-COMPOSITION",
+ "frozen_at": "2026-12-13T23:02:57Z",
+ "question": "Can a declared feature grammar plus a boundary-pinning battery identify held-out support compositions (range, posneg, len+maxabs, sum-first, sum-last) and refuse an out-of-grammar axis?",
+ "provenance": "GRAM-1 selected among four declared axes and refused undeclared axes; its oracle showed the held-out axes are solvable from the same labels. The unsealed pilot showed MDL over ~500 features selects spurious features and its battery was too weak. This study tests a small declared grammar + designed battery + unique-survivor validation.",
+ "mechanism": {
+  "grammar": "12 base features + 5 declared +/\u2212 compositions (17 total)",
+  "battery": "boundary-pinning structured contrast battery (~100 inputs)",
+  "inference": "threshold interval per feature; unique survivor after 12 validation probes",
+  "causal_control": "COMPOSE_REDUCED uses a random 20-input battery",
+  "mdl": "shortest consistent feature name (pilot's rule), reported as ablation"
+ },
+ "hypotheses": {
+  "H1": "COMPOSE held-out solve >= 0.90 and false <= 0.01",
+  "H2": "COMPOSE held-out solve >= SELECTOR + 0.50 (one-sided McNemar p < 0.01); SELECTOR refuses undeclared axes",
+  "H3": "EXTENDED_LIBRARY and ORACLE held-out solve >= 0.95, and COMPOSE within 0.05 of the better control",
+  "H4": "in-library guardrail: at least 3 of 4 axes solve >= 0.95, pooled COMPOSE solve >= 0.85, and false <= 0.01 (the larger grammar may abstain on abs_sum)",
+  "H5": "out-of-grammar COMPOSE false <= 0.02 and solve <= 0.10 (refusal)",
+  "H6": "COMPOSE_REDUCED held-out solve <= 0.45 (battery causal)",
+  "H7": "COINCIDENT COMPOSE false <= 0.02 and REFUSE abstain 1.0",
+  "H8": "COMPOSE held-out multi-survivor rate <= 0.10",
+  "H9": "cost (descriptive): COMPOSE held-out ops <= 2.0 x EXTENDED_LIBRARY ops; the larger grammar is expected to cost more"
+ },
+ "primary_endpoint": "HELD solve, COMPOSE",
+ "decision": "FEATURE_COMPOSITION_SUPPORTED iff H1-H8. H9 is descriptive; MDL is an ablation and never rescues the verdict.",
+ "sample": {
+  "dev_seeds": [
+   99811,
+   99812,
+   99813,
+   99821,
+   99822,
+   99823
+  ],
+  "n_test_seeds": 20,
+  "per_family_per_seed": 16,
+  "lib": [
+   [
+    "maxabs",
+    8
+   ],
+   [
+    "len",
+    4
+   ],
+   [
+    "abs_sum",
+    20
+   ],
+   [
+    "firstabs",
+    5
+   ]
+  ],
+  "held": [
+   [
+    "range",
+    20
+   ],
+   [
+    "posneg",
+    3
+   ],
+   [
+    "len_max",
+    20
+   ],
+   [
+    "sum_first",
+    15
+   ],
+   [
+    "sum_last",
+    15
+   ]
+  ],
+  "out": [
+   "range_x_len",
+   40
+  ],
+  "n_held": 1600,
+  "power": {
+   "required_n_for_0_003_at_95": 998,
+   "cp_upper_0_of_n_held": 0.001871
+  },
+  "test_seeds_derived_from": {
+   "source": "drand_public_latest",
+   "round": 6725731,
+   "randomness": "ecbac060bac31231418c9a30c67a8fcb7aca796698346786e402593ea6ab1efa"
+  },
+  "test_seeds": [
+   82873,
+   95235,
+   112245,
+   83318,
+   110590,
+   63257,
+   90534,
+   71265,
+   63309,
+   104116,
+   116433,
+   121520,
+   97982,
+   78172,
+   98879,
+   118740,
+   102592,
+   103784,
+   88369,
+   135802
+  ],
+  "excluded_existing_seeds": 4817
+ },
+ "test_seeds": [
+  82873,
+  95235,
+  112245,
+  83318,
+  110590,
+  63257,
+  90534,
+  71265,
+  63309,
+  104116,
+  116433,
+  121520,
+  97982,
+  78172,
+  98879,
+  118740,
+  102592,
+  103784,
+  88369,
+  135802
+ ],
+ "statistics": {
+  "rates": "Clopper-Pearson 95%",
+  "paired": "one-sided exact McNemar",
+  "multiplicity": "H1-H8 frozen conjunction; H9 descriptive"
+ },
+ "compute_accounting": "every battery label, feature interval check, candidate validation, oracle probe and truth evaluation is charged",
+ "compute_ceiling": 100000000,
+ "dev_base_rates": {
+  "LIB": {
+   "n": 384,
+   "COMPOSE": {
+    "solve": 0.96875,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.03125,
+    "candidates": 1.214,
+    "survivors": 1.031,
+    "multi_rate": 0.031,
+    "labels": 149.0,
+    "ops": 4956.2
+   },
+   "COMPOSE_REDUCED": {
+    "solve": 0.9375,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0625,
+    "candidates": 1.182,
+    "survivors": 1.076,
+    "multi_rate": 0.062,
+    "labels": 32.0,
+    "ops": 861.2
+   },
+   "EXTENDED_LIBRARY": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "candidates": 1.0,
+    "survivors": 1.0,
+    "multi_rate": 0.0,
+    "labels": 149.0,
+    "ops": 2699.0
+   },
+   "SELECTOR": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "candidates": 1.0,
+    "survivors": 1.0,
+    "multi_rate": 0.0,
+    "labels": 149.0,
+    "ops": 1289.0
+   },
+   "MDL": {
+    "solve": 0.976562,
+    "false_commits": 9,
+    "false_rate": 0.023438,
+    "abstain_rate": 0.0,
+    "candidates": 1.214,
+    "survivors": 1.0,
+    "multi_rate": 0.0,
+    "labels": 149.0,
+    "ops": 4956.2
+   },
+   "ORACLE": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "candidates": 1.0,
+    "survivors": 1.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   },
+   "NORMAL_BRANCH": {
+    "solve": 0.036458,
+    "false_commits": 370,
+    "false_rate": 0.963542,
+    "abstain_rate": 0.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   },
+   "REFUSE": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   }
+  },
+  "HELD": {
+   "n": 480,
+   "COMPOSE": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "candidates": 1.012,
+    "survivors": 1.0,
+    "multi_rate": 0.0,
+    "labels": 149.0,
+    "ops": 4955.0
+   },
+   "COMPOSE_REDUCED": {
+    "solve": 0.452083,
+    "false_commits": 31,
+    "false_rate": 0.064583,
+    "abstain_rate": 0.483333,
+    "candidates": 5.644,
+    "survivors": 4.41,
+    "multi_rate": 0.471,
+    "labels": 32.0,
+    "ops": 914.9
+   },
+   "EXTENDED_LIBRARY": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "candidates": 1.0,
+    "survivors": 1.0,
+    "multi_rate": 0.0,
+    "labels": 149.0,
+    "ops": 2699.0
+   },
+   "SELECTOR": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 137.0,
+    "ops": 1265.0
+   },
+   "MDL": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "candidates": 1.012,
+    "survivors": 1.0,
+    "multi_rate": 0.0,
+    "labels": 149.0,
+    "ops": 4955.0
+   },
+   "ORACLE": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "candidates": 1.0,
+    "survivors": 1.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   },
+   "NORMAL_BRANCH": {
+    "solve": 0.45625,
+    "false_commits": 261,
+    "false_rate": 0.54375,
+    "abstain_rate": 0.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   },
+   "REFUSE": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   }
+  },
+  "OUT": {
+   "n": 96,
+   "COMPOSE": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 137.0,
+    "ops": 4931.0
+   },
+   "COMPOSE_REDUCED": {
+    "solve": 0.0625,
+    "false_commits": 9,
+    "false_rate": 0.09375,
+    "abstain_rate": 0.84375,
+    "candidates": 1.24,
+    "survivors": 0.292,
+    "multi_rate": 0.052,
+    "labels": 28.5,
+    "ops": 853.2
+   },
+   "EXTENDED_LIBRARY": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 137.0,
+    "ops": 2675.0
+   },
+   "SELECTOR": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 137.0,
+    "ops": 1265.0
+   },
+   "MDL": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 137.0,
+    "ops": 4931.0
+   },
+   "ORACLE": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "candidates": 1.0,
+    "survivors": 1.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   },
+   "NORMAL_BRANCH": {
+    "solve": 0.0,
+    "false_commits": 96,
+    "false_rate": 1.0,
+    "abstain_rate": 0.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   },
+   "REFUSE": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   }
+  },
+  "COINCIDENT": {
+   "n": 96,
+   "COMPOSE": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 13.99,
+    "survivors": 12.698,
+    "multi_rate": 0.771,
+    "labels": 146.88,
+    "ops": 5103.2
+   },
+   "COMPOSE_REDUCED": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 15.76,
+    "survivors": 11.854,
+    "multi_rate": 0.865,
+    "labels": 31.12,
+    "ops": 1017.9
+   },
+   "EXTENDED_LIBRARY": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 7.406,
+    "survivors": 6.938,
+    "multi_rate": 0.771,
+    "labels": 146.88,
+    "ops": 2772.4
+   },
+   "SELECTOR": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 3.292,
+    "survivors": 3.083,
+    "multi_rate": 0.771,
+    "labels": 146.88,
+    "ops": 1313.8
+   },
+   "MDL": {
+    "solve": 0.0,
+    "false_commits": 74,
+    "false_rate": 0.770833,
+    "abstain_rate": 0.229167,
+    "candidates": 13.99,
+    "survivors": 0.771,
+    "multi_rate": 0.0,
+    "labels": 146.88,
+    "ops": 5103.2
+   },
+   "ORACLE": {
+    "solve": 1.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 0.0,
+    "candidates": 1.0,
+    "survivors": 1.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   },
+   "NORMAL_BRANCH": {
+    "solve": 0.0,
+    "false_commits": 96,
+    "false_rate": 1.0,
+    "abstain_rate": 0.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   },
+   "REFUSE": {
+    "solve": 0.0,
+    "false_commits": 0,
+    "false_rate": 0.0,
+    "abstain_rate": 1.0,
+    "candidates": 0.0,
+    "survivors": 0.0,
+    "multi_rate": 0.0,
+    "labels": 0.0,
+    "ops": 0.0
+   }
+  },
+  "HELD_BY_AXIS": {
+   "range": {
+    "n": 96,
+    "COMPOSE": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 4955.0
+    },
+    "COMPOSE_REDUCED": {
+     "solve": 0.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 1.0,
+     "candidates": 17.0,
+     "survivors": 14.427,
+     "multi_rate": 1.0,
+     "labels": 32.0,
+     "ops": 1036.6
+    },
+    "EXTENDED_LIBRARY": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 2699.0
+    },
+    "SELECTOR": {
+     "solve": 0.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 1.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 137.0,
+     "ops": 1265.0
+    },
+    "MDL": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 4955.0
+    },
+    "ORACLE": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    },
+    "NORMAL_BRANCH": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    },
+    "REFUSE": {
+     "solve": 0.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 1.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    }
+   },
+   "posneg": {
+    "n": 96,
+    "COMPOSE": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.062,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 4955.2
+    },
+    "COMPOSE_REDUCED": {
+     "solve": 0.15625,
+     "false_commits": 2,
+     "false_rate": 0.020833,
+     "abstain_rate": 0.822917,
+     "candidates": 4.562,
+     "survivors": 3.75,
+     "multi_rate": 0.823,
+     "labels": 32.0,
+     "ops": 901.4
+    },
+    "EXTENDED_LIBRARY": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 2699.0
+    },
+    "SELECTOR": {
+     "solve": 0.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 1.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 137.0,
+     "ops": 1265.0
+    },
+    "MDL": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.062,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 4955.2
+    },
+    "ORACLE": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    },
+    "NORMAL_BRANCH": {
+     "solve": 0.385417,
+     "false_commits": 59,
+     "false_rate": 0.614583,
+     "abstain_rate": 0.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    },
+    "REFUSE": {
+     "solve": 0.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 1.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    }
+   },
+   "len_max": {
+    "n": 96,
+    "COMPOSE": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 4955.0
+    },
+    "COMPOSE_REDUCED": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 32.0,
+     "ops": 860.0
+    },
+    "EXTENDED_LIBRARY": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 2699.0
+    },
+    "SELECTOR": {
+     "solve": 0.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 1.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 137.0,
+     "ops": 1265.0
+    },
+    "MDL": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 4955.0
+    },
+    "ORACLE": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    },
+    "NORMAL_BRANCH": {
+     "solve": 0.416667,
+     "false_commits": 56,
+     "false_rate": 0.583333,
+     "abstain_rate": 0.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    },
+    "REFUSE": {
+     "solve": 0.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 1.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    }
+   },
+   "sum_first": {
+    "n": 96,
+    "COMPOSE": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 4955.0
+    },
+    "COMPOSE_REDUCED": {
+     "solve": 0.583333,
+     "false_commits": 18,
+     "false_rate": 0.1875,
+     "abstain_rate": 0.229167,
+     "candidates": 1.698,
+     "survivors": 1.229,
+     "multi_rate": 0.229,
+     "labels": 32.0,
+     "ops": 871.3
+    },
+    "EXTENDED_LIBRARY": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 2699.0
+    },
+    "SELECTOR": {
+     "solve": 0.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 1.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 137.0,
+     "ops": 1265.0
+    },
+    "MDL": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 4955.0
+    },
+    "ORACLE": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    },
+    "NORMAL_BRANCH": {
+     "solve": 0.25,
+     "false_commits": 72,
+     "false_rate": 0.75,
+     "abstain_rate": 0.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    },
+    "REFUSE": {
+     "solve": 0.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 1.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    }
+   },
+   "sum_last": {
+    "n": 96,
+    "COMPOSE": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 4955.0
+    },
+    "COMPOSE_REDUCED": {
+     "solve": 0.520833,
+     "false_commits": 11,
+     "false_rate": 0.114583,
+     "abstain_rate": 0.364583,
+     "candidates": 3.958,
+     "survivors": 1.646,
+     "multi_rate": 0.302,
+     "labels": 32.0,
+     "ops": 905.4
+    },
+    "EXTENDED_LIBRARY": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 2699.0
+    },
+    "SELECTOR": {
+     "solve": 0.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 1.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 137.0,
+     "ops": 1265.0
+    },
+    "MDL": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 149.0,
+     "ops": 4955.0
+    },
+    "ORACLE": {
+     "solve": 1.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 0.0,
+     "candidates": 1.0,
+     "survivors": 1.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    },
+    "NORMAL_BRANCH": {
+     "solve": 0.229167,
+     "false_commits": 74,
+     "false_rate": 0.770833,
+     "abstain_rate": 0.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    },
+    "REFUSE": {
+     "solve": 0.0,
+     "false_commits": 0,
+     "false_rate": 0.0,
+     "abstain_rate": 1.0,
+     "candidates": 0.0,
+     "survivors": 0.0,
+     "multi_rate": 0.0,
+     "labels": 0.0,
+     "ops": 0.0
+    }
+   }
+  }
+ },
+ "disclosures": [
+  "the feature grammar is declared; this is composition, not open-ended feature invention",
+  "the battery is a design choice; COMPOSE_REDUCED is the causal control",
+  "MDL over 17 features is reported; the pilot's failure used ~500 features",
+  "constructed families, one host, one team, 0 external replications"
+ ],
+ "code_sha256": {
+  "cain/meta_evo_v10/feature_compose.py": "dd6984c6c962085d5c1a48de5b0fd662261b060035d35c5c64802e0c4c76e76d"
+ },
+ "external_replications": 0,
+ "model_calls": 0
+}
