@@ -1,7 +1,9 @@
 # CAIN-42 · External Replication Kit (BOUND-6, GRAM-2, SCHEMA-2)
 
 **Status: AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED**
-**External replications recorded: 0**
+**External replications of these three kits recorded: 0**
+
+Elsewhere in CAIN-42, [Darla Brown](https://zenodo.org/records/25246277) has signed and published an external reproduction of the frozen KSR-81R engine (run output not public yet).
 
 This kit exists so an **unaffiliated operator** can replay three sealed CAIN-42 results on their
 own machine. Running it produces a verification transcript. It does **not** become a replication
