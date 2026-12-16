@@ -23,6 +23,8 @@ Some lists name withheld source code on purpose, so that its checksum is on reco
 
 Every entry, with its full checksum and the location of any public copy, is in [`CHECKSUM_GAPS.csv`](CHECKSUM_GAPS.csv).
 
+**Correction, 16 December 2026:** `CHECKPOINT.jsonl` from `bound6/SHA256SUMS.txt` does have a public copy. It is `CAIN42_RSI_BOUND6_LADDER_EDGE_2026-12-14/CHECKPOINT.jsonl` in the [Research HQ release download](https://github.com/cainstudio/cain42-agi-rsi-superorganism-evidence-2026-12-14/releases/tag/v1.0.0), and its checksum matches. The table and CSV count it as having none because the first check did not look inside archives.
+
 ## Limits of this check
 
 It compares checksums only. It does not test whether any result is correct, and archives such as `.zip` files were not opened. The private archive was searched by file name, so a renamed copy could have been missed. It was run by the project itself and is not an external review.
