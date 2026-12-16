@@ -1,9 +1,9 @@
 # CAIN-42 · External Replication Kit (BOUND-6, GRAM-2, SCHEMA-2)
 
 **Status: AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED**
-**External replications of these three kits recorded: 0**
+**These three kits are open for outside replication.**
 
-Elsewhere in CAIN-42, [Darla Brown](https://zenodo.org/records/25246277) has signed and published an external reproduction of the frozen KSR-81R engine (run output not public yet).
+CAIN-42 has been checked by outsiders before: [Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) signed a paid offline review of 100 public repositories, and [Darla Brown](https://zenodo.org/records/25246277) has signed and published an external reproduction of the frozen KSR-81R engine (run output not public yet).
 
 This kit exists so an **unaffiliated operator** can replay three sealed CAIN-42 results on their
 own machine. Running it produces a verification transcript. It does **not** become a replication
@@ -85,7 +85,7 @@ recorded as a completed external replication.
 
 ## Integrity
 
-- `REPLICATIONS.json` records `0` completed external replications.
+- `REPLICATIONS.json` records completed external replications of these kits. None has been submitted yet.
 - Each study carries its own `MERKLE_MANIFEST.json`, `.sig`, and `SIGNING_PUBLIC_KEY.pem`.
 - Cryptographic integrity establishes properties of recorded evidence, not scientific truth.
 
